@@ -147,12 +147,16 @@ if (($settings['upload_images'] == 1 && isset($_SESSION[$settings['session_prefi
 		$browse_images = intval($_GET['browse_images']);
 		if ($browse_images < 1) $browse_images = 1;
 		$handle = opendir($uploaded_images_path);
-		while ($file = readdir($handle)) {
-			if (preg_match('/\.(gif|png|jpe?g|svg|webp)$/i', $file)) {
-				$images[] = $file;
+		if ($handle === false) {
+			$errors[] = 'upload_dir_not_accessible';
+		} else {
+			while ($file = readdir($handle)) {
+				if (preg_match('/\.(gif|png|jpe?g|svg|webp)$/i', $file)) {
+					$images[] = $file;
+				}
 			}
+			closedir($handle);
 		}
-		closedir($handle);
 		if ($images) {
 			rsort($images);
 			$images_count = count($images);
