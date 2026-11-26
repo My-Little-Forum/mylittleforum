@@ -157,15 +157,14 @@ if (($settings['upload_images'] == 1 && isset($_SESSION[$settings['session_prefi
 			}
 			closedir($handle);
 		}
-		if ($images) {
+		$images_count = intval(count($images));
+		if ($images_count > 0) {
 			rsort($images);
-			$images_count = count($images);
 			if ($browse_images > ceil($images_count / $images_per_page)) $browse_images = ceil($images_count / $images_per_page);
 			$start = $browse_images * $images_per_page - $images_per_page;
 			$show_images_to = $browse_images * $images_per_page;
 			if ($show_images_to > $images_count) $show_images_to = $images_count;
 		}
-		else $images_count = 0;
 		$smarty->assign('current',$browse_images);
 		if ($browse_images*$images_per_page < $images_count) $smarty->assign('next', $browse_images + 1);
 		if ($browse_images > 1) $smarty->assign('previous', $browse_images - 1);
