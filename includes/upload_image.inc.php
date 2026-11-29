@@ -134,10 +134,17 @@ if (($settings['upload_images'] == 1 && isset($_SESSION[$settings['session_prefi
 					$errors[] = 'db_delete_failed';
 				}
 			}
-			if (isset($_POST['current'])) $bi = '&browse_images='.intval($_POST['current']);
-			else $bi = '&browse_images=1';
-			header('Location: index.php?mode=upload_image'.$bi);
-			exit;
+			if (!empty($errors)) {
+				$smarty->assign('delete_confirm', true);
+				$smarty->assign('delete', htmlspecialchars($_POST['delete']));
+				if (isset($_POST['current'])) $smarty->assign('current', intval($_POST['current']));
+				$smarty->assign('errors', $errors);
+			} else {
+				if (isset($_POST['current'])) $bi = '&browse_images='.intval($_POST['current']);
+				else $bi = '&browse_images=1';
+				header('Location: index.php?mode=upload_image'.$bi);
+				exit;
+			}
 		}
 	}
 
