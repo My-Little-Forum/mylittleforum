@@ -177,6 +177,7 @@ if (($settings['upload_images'] == 1 && isset($_SESSION[$settings['session_prefi
 		if ($browse_images > 1) $smarty->assign('previous', $browse_images - 1);
 		$smarty->assign('browse_images', true);
 		$smarty->assign('images_per_page', $images_per_page);
+		$smarty->assign('errors', $errors);
 		if (isset($images)) $smarty->assign('images', $images);
 		if (isset($start)) $smarty->assign('start', $start);
 	}
