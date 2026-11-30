@@ -7,11 +7,11 @@ if(!defined('IN_INDEX')) {
 // upload folder:
 $uploaded_images_path = 'images/uploaded/';
 $images_per_page = 5;
+$errors = [];
 
 if (($settings['upload_images'] == 1 && isset($_SESSION[$settings['session_prefix'].'user_type']) && $_SESSION[$settings['session_prefix'].'user_type'] > 0) || ($settings['upload_images'] == 2 && isset($_SESSION[$settings['session_prefix'].'user_id'])) || ($settings['upload_images'] == 3)) {
 	// upload:image:
 	if (isset($_FILES['probe']) && $_FILES['probe']['size'] != 0 && !$_FILES['probe']['error']) {
-		$errors = [];
 		$user_id = (isset($_SESSION[$settings['session_prefix'].'user_id'])) ? intval($_SESSION[$settings['session_prefix'].'user_id']) : NULL;
 		$img_tmp_name = uniqid(rand()).'.tmp';
 		$imgResized = false;
