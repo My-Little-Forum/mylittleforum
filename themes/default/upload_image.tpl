@@ -48,26 +48,27 @@ h1 {
   font-size: 1em;
   font-weight: bold;
 }
-.caution,
-.ok {
+.notice {
+  border: 1px solid;
+  font-weight: bold;
+  padding-block: 0.5em;
+  padding-inline: 2.5em 0.5em;
   margin-block: 0.5em;
-  padding: 0 0 0 1.75em;
   background-repeat:no-repeat;
   background-position: 0 .025em;
   background-size: 1.45em;
 }
-.caution h2,
-.ok h2 {
+.notice h2 {
   font-size: 1em;
   margin: 0 0 0.5em 0;
 }
-.caution {
+.notice.caution {
   color: #cc0000;
-  background-image:url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-caution.svg);
+  background: #ffffb8 url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-caution.svg);
 }
-.ok {
+.notice.ok {
   color:green;
-  background-image:url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-information.svg);
+  background: #afc url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-information.svg);
 }
 .insert-desc,
 .deletelink,
@@ -221,7 +222,7 @@ window.addEventListener('DOMContentLoaded', function() {
  </header>
  <main>
 {if $errors}
-  <div class="caution">
+  <div class="notice caution">
    <h2>{#error_headline#}</h2>
    <ul>
 {section name=mysec loop=$errors}
@@ -247,9 +248,20 @@ window.addEventListener('DOMContentLoaded', function() {
   <h1>{#upload_image_hl#}</h1>
  </header>
  <main>
-  <div class="ok">
+  <div class="notice ok">
    <h2>{#upload_successful#}</h2>
   </div>
+{if $errors}
+  <div class="notice caution">
+   <h2>{#error_headline#}</h2>
+   <ul>
+{section name=mysec loop=$errors}
+{assign var="error" value=$errors[mysec]}
+    <li>{$smarty.config.$error}</li>
+{/section}
+   </ul>
+  </div>
+{/if}
   <ul id="imgtab" class="shrinked">
    <li>
     <div>
@@ -273,6 +285,17 @@ window.addEventListener('DOMContentLoaded', function() {
  </header>
 {if $images}
  <main>
+{if $errors}
+  <div class="notice caution">
+   <h2>{#error_headline#}</h2>
+   <ul>
+{section name=mysec loop=$errors}
+{assign var="error" value=$errors[mysec]}
+    <li>{$smarty.config.$error}</li>
+{/section}
+   </ul>
+  </div>
+{/if}
 {if $admin || $mod}
   <form action="index.php" method="post">
    <input type="hidden" name="mode" value="upload_image">
@@ -315,7 +338,7 @@ window.addEventListener('DOMContentLoaded', function() {
   <div id="nav-1"><a href="index.php?mode=upload_image&amp;browse_images={$current|default:'1'}">{#back#}</a></div>
  </header>
  <main>
-  <div class="caution">
+  <div class="notice caution">
    <h2>{#delete_image_confirm#}</h2>
   </div>
   <ul id="imgtab" class="shrinked">
@@ -333,7 +356,7 @@ window.addEventListener('DOMContentLoaded', function() {
  </main>
 {else}
  <main>
-  <div class="caution">
+  <div class="notice caution">
    <h2>{#image_upload_not_enabled#}</h2>
   </div>
  </main>
