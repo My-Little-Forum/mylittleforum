@@ -419,6 +419,8 @@ switch ($action) {
 					
 					if ($field['locked'] > 0) {
 						$smarty->assign('no_authorisation', 'posting_locked_no_reply');
+					} elseif (is_array($category_ids) && !in_array($field['category'], $category_ids)) {
+						$smarty->assign('no_authorisation', 'error_posting_unavailable');
 					} else {
 						$smarty->assign('subject', htmlspecialchars($field['subject']));
 						$smarty->assign('p_category', $field['category']);
