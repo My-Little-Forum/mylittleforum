@@ -257,7 +257,7 @@ window.addEventListener('DOMContentLoaded', function() {
    <ul>
 {section name=mysec loop=$errors}
 {assign var="error" value=$errors[mysec]}
-    <li>{$smarty.config.$error}</li>
+    <li>{$smarty.config.$error|replace:"[max_filesize]":$max_filesize|replace:"[server_max_filesize]":$server_max_filesize}</li>
 {/section}
    </ul>
   </div>
