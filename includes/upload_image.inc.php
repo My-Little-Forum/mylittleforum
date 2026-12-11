@@ -186,9 +186,13 @@ if (($settings['upload_images'] == 1 && isset($_SESSION[$settings['session_prefi
 	elseif (empty($_GET['browse_images'])) {
 		$smarty->assign('form',true);
 	}
-	if (empty($errors) && isset($_FILES['probe']['error'])) {
-		$smarty->assign('server_max_filesize', ini_get('upload_max_filesize'));
-		$errors[] = 'upload_error_2';
+	if (count($errors) === 0 && (isset($_FILES['probe']['error']) && $_FILES['probe']['error'] > 0)) {
+		// for the possible error codes see https://www.php.net/manual/en/features.file-upload.errors.php
+		if ($_FILES['probe']['error'] === 1)
+			$smarty->assign('server_max_filesize', ini_get('upload_max_filesize'));
+		if ($_FILES['probe']['error'] === 2)
+			$smarty->assign('max_filesize', intval($settings['upload_max_img_size']));
+		$errors[] = 'upload_error_'. intval($_FILES['probe']['error']);
 		$smarty->assign('errors', $errors);
 	}
 }
