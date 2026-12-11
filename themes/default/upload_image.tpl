@@ -55,8 +55,8 @@ h1 {
   padding-inline: 2.5em 0.5em;
   margin-block: 0.5em;
   background-repeat:no-repeat;
-  background-position: 0 .025em;
-  background-size: 1.45em;
+  background-position: 0.25em 0.5em;
+  background-size: 1.5em;
 }
 .notice h2 {
   font-size: 1em;
@@ -64,11 +64,13 @@ h1 {
 }
 .notice.caution {
   color: #cc0000;
-  background: #ffffb8 url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-caution.svg);
+  background-color: #ffffb8;
+  background-image: url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-caution.svg);
 }
 .notice.ok {
   color:green;
-  background: #afc url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-information.svg);
+  background-color: #afc;
+  background-image: url({/literal}{$THEMES_DIR}/{$settings.theme}{literal}/images/general-information.svg);
 }
 .insert-desc,
 .deletelink,
