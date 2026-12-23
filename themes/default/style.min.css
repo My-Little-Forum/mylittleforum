@@ -10,7 +10,7 @@ label,button,input[type="submit"],input[type="reset"]{cursor:pointer}
 a{color:#00c;text-decoration:none}
 a:visited{color:#00c}
 a:focus,a:hover{color:#00f;text-decoration:underline}
-a:active{color:red}
+a:active{color:#a40000}
 a.boldlink{font-weight:bold}
 :is(a,span,button,legend):has(img.icon){display:flex;align-items:center;gap:.125em}
 html[dir="rtl"] img.icon.wd-dependent{transform:scale(-1,1)}
