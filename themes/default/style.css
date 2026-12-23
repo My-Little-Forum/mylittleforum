@@ -1420,7 +1420,7 @@ main > .adminmenu {
 }
 .adminmenu a {
 	padding-inline: 0.375em;
-	border: 1px solid #bacbdf80;
+	border: 1px solid #bacbdf;
 	background: #bacbdf34;
 	text-decoration: none;
 	display: flex;
@@ -1429,8 +1429,8 @@ main > .adminmenu {
 }
 .adminmenu a:focus,
 .adminmenu a:hover {
-	border-color: #bacbdf50;
-	background: #bacbdf10;
+	border-color: #94a9d8;
+	background: #bacbdf68;
 }
 .adminmenu a:focus span,
 .adminmenu a:hover span  {
