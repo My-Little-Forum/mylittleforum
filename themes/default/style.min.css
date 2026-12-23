@@ -285,8 +285,8 @@ a[aria-disabled]{pointer-events:none;cursor:default;color:#666;text-decoration:l
 main > .adminmenu{margin-block:1em;margin-inline:0;padding:0}
 .adminmenu{list-style-type:none;line-height:1.75;grid-area:mainmenu}
 .adminmenu li:not(:last-child){margin-block-end:.25em}
-.adminmenu a{padding-inline:.375em;border:1px solid #bacbdf80;background:#bacbdf34;text-decoration:none;display:flex;align-items:center;gap:0.25em}
-.adminmenu a:focus,.adminmenu a:hover{border-color:#bacbdf50;background:#bacbdf10}
+.adminmenu a{padding-inline:.375em;border:1px solid #bacbdf;background:#bacbdf34;text-decoration:none;display:flex;align-items:center;gap:.25em}
+.adminmenu a:focus,.adminmenu a:hover{border-color:#94a9d8;background:#bacbdf68}
 .adminmenu a:focus span,.adminmenu a:hover span{text-decoration:underline}
 .adminmenu a img{margin:0;padding:0}
 h2#admin_header{margin:0 0 .5em 0}
