@@ -118,7 +118,7 @@ if (($settings['upload_images'] == 1 && isset($_SESSION[$settings['session_prefi
 			$smarty->assign('delete', htmlspecialchars($_POST['delete']));
 			if (isset($_POST['current'])) $smarty->assign('current', intval($_POST['current']));
 		} else {
-			if (preg_match('/^([a-z0-9]+)\.(gif|jpg|png|webp)$/', $_POST['delete']) && file_exists($uploaded_images_path.$_POST['delete'])) {
+			if (preg_match('/^([a-z0-9]+)\.(gif|png|jpe?g|svg|webp)$/', $_POST['delete']) && file_exists($uploaded_images_path.$_POST['delete'])) {
 				$qDeleteImageEntry = "DELETE FROM ". $db_settings['uploads_table'] ."
 					WHERE ". $db_settings['uploads_table'] .".id IN(
 						SELECT id FROM ". $db_settings['uploads_table'] ." WHERE pathname = '". mysqli_real_escape_string($connid, $_POST['delete']) ."');";
