@@ -446,13 +446,89 @@ function parse_inlinecode($string) {
  * @return bool
  */
 function is_valid_url($url) {
-	if (!preg_match("/^.+\..+$/", $url)) {
+
+    if (!is_string($url))
+        return false;
+
+    $url = trim($url);
+
+    if ($url === '')
+        return false;
+
+    // No ctrl characters or invisible ASCII characters
+    if (preg_match('/[\x00-\x20\x7F]/', $url))
+        return false;
+
+	// List of allowed schemes
+	$allowedSchemes = [
+		'http',
+		'https',
+		'ftp',
+		'ftps',
+		'gopher',
+		'news'
+	];
+
+	$scheme = strtolower(parse_url($url, PHP_URL_SCHEME) ?? '');
+
+	if (!in_array($scheme, $allowedSchemes, true))
 		return false;
-	}
-	if (contains_invalid_string($url)) {
-		return false;
-	}
-	return true;
+
+    // split URL and check
+    $parts = parse_url($url);
+
+    if ($parts === false || empty($parts['host']))
+        return false;
+
+    // Disallow usernames and passwords in URLs
+    if (isset($parts['user']) || isset($parts['pass']))
+        return false;
+
+    $host = $parts['host'];
+
+    // Convert a Unicode domain to Punycode
+    if (preg_match('/[^\x00-\x7F]/', $host)) {
+
+        if (!function_exists('idn_to_ascii'))
+            return false;
+
+        $host = idn_to_ascii(
+            $host,
+            IDNA_DEFAULT,
+            INTL_IDNA_VARIANT_UTS46
+        );
+
+        if ($host === false)
+            return false;
+    }
+
+    // Check host IP4/6
+    if (!filter_var($host, FILTER_VALIDATE_IP)) {
+
+        $host = rtrim($host, '.');
+
+        if (strlen($host) > 253 || $host === '')
+            return false;
+
+        foreach (explode('.', $host) as $label) {
+
+            if (strlen($label) > 63 || $label === '')
+                return false;
+
+            if (!preg_match('/^[a-z0-9](?:[a-z0-9-]*[a-z0-9])?$/i',$label))
+                return false;
+        }
+    }
+
+    // Validate URI
+    if (filter_var($url, FILTER_VALIDATE_URL) === false)
+        return false;
+
+    // Use black list
+    if (contains_invalid_string($url))
+        return false;
+
+    return true;
 }
 
 /**
