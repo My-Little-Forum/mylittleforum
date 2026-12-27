@@ -479,8 +479,11 @@ function is_valid_email($email) {
  */
 function contains_invalid_string($string) {
 	$invalid_strings = array('<', '>', '\'', '"', 'expression(');
-	if (preg_match('/^(javascript|file|data|jar|phar)\:/i', $string)) return true;
-	foreach ($invalid_strings as $invalid_string) if (strpos(strtolower($string), $invalid_string) !== false) return true;
+	$scheme_check = preg_replace('/[\x00-\x20]+/', '', $string);
+	if (preg_match('/^(javascript|vbscript|file|data|jar|phar)\:/i', $scheme_check)) 
+		return true;
+	foreach ($invalid_strings as $invalid_string) if (strpos(strtolower($string), $invalid_string) !== false) 
+		return true;
 	return false;
 }
 
