@@ -301,7 +301,7 @@
 		$entrydata["email_contact"] = 0;
 	if ($entrydata['hp'] != '') {
 		$entrydata['hp'] = add_http_if_no_protocol($entrydata['hp']);
-		$smarty->assign('hp', $entrydata["hp"]);
+		$smarty->assign('hp', htmlspecialchars($entrydata["hp"]));
 	}
 	if ($entrydata['email'] != '' && ($isModOrAdmin || $isUser && $entrydata['email_contact'] > 0 || $entrydata['email_contact'] == 2))
 		$smarty->assign('email', true);
