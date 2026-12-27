@@ -231,7 +231,7 @@ if (is_array($category_ids) && !in_array($data['category'], $category_ids)) {
 			if (empty($data["email_contact"]))
 				$data["email_contact"] = 0;
 			if ($data['hp'] != '') {
-				$data['hp'] = add_http_if_no_protocol($data['hp']);
+				$data['hp'] = htmlspecialchars(add_http_if_no_protocol($data['hp']));
 			}
 			
 			if ($data['email'] != '' && ($isModOrAdmin || $isUser && $data['email_contact'] > 0 || $data['email_contact'] == 2))
